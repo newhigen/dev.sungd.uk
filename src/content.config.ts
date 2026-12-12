@@ -29,6 +29,8 @@ const projects = defineCollection({
     linkLabel: z.string().optional(),
     /** 아직 안 여는 것. 목록에 이름만 남고 페이지는 안 만든다 */
     draft: z.boolean().default(false),
+    /** 소개를 public/<슬러그>/index.html 로 직접 지은 편. 틀에 맞춘 페이지를 만들지 않는다 */
+    own: z.boolean().default(false),
     /** 이게 무엇인가 — «안드로이드 앱» · «대시보드» 처럼. 카드와 기둥 맨 위에 선다 */
     kind: z.string().optional(),
     /** 카드에 서는 앱 아이콘 (정사각 png) */
