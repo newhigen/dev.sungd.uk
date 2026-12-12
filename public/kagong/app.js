@@ -67,16 +67,23 @@ async function listen(){
     set({play:true,...(first?{cafe:false}:{})});if(first)auto=setTimeout(()=>set({cafe:true}),3200);
   }finally{opening=false}
 }
+const PUZ='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 4.500a2 2 0 0 0-4 0V6H6.500A1.500 1.500 0 0 0 5 7.500V11h1.500a2 2 0 0 1 0 4H5v3.500A1.500 1.500 0 0 0 6.500 20H10v-1.500a2 2 0 0 1 4 0V20h3.500a1.500 1.500 0 0 0 1.500-1.500V15h.5a2 2 0 0 0 0-4H19V7.500A1.500 1.500 0 0 0 17.500 6H14z"/></svg>';
+const GO='M7.5 4.5v15l13-7.5z',HALT='M6 6h12v12H6z';
 const MOOD={quiet:['한산','두세 자리만 차고 잔 소리가 드문드문'],afternoon:['오후','적당히 찬 자리, 잔 소리 가끔'],lunch:['점심','자리가 다 차고 잔 소리가 잦음'],murmur:['웅성','잔 소리 없이 낮게 깔리는 말소리']};
 const mark=(bg,c,n)=>`${bg?`<rect width="96" height="96" rx="22" fill="${bg}"/>`:''}<path d="M24 46h40v12a18 18 0 0 1-18 18h-4a18 18 0 0 1-18-18z" fill="${c}"/><path d="M64 50h4a8 8 0 0 1 0 16h-5" fill="none" stroke="${c}" stroke-width="5"/><path d="M39 35V17l15-3.5v18" fill="none" stroke="${n}" stroke-width="4.5" stroke-linejoin="round"/><circle cx="34.5" cy="35" r="5.5" fill="${n}"/><circle cx="49.5" cy="31.5" r="5.5" fill="${n}"/>`;
 const cup=(...a)=>`<svg viewBox="0 0 96 96">${mark(...a)}</svg>`;
-const head=l=>`<div class="top"><div class="logo">${l}<span>카공</span></div><span class="cta">곧 나와요</span></div>`;
+const head=l=>`<div class="top"><div class="logo">${l}<span>카공</span></div><span class="cta">${PUZ}<span>곧 나와요</span></span></div>`;
 const ACTS=`<div class="acts"><button class="hear"><svg viewBox="0 0 24 24" fill="currentColor"><path/></svg><span></span></button><div class="ab" role="group" aria-label="소리 견주기"><button data-cafe="0">원래 소리</button><button data-cafe="1">카페 소리</button></div></div>`;
 // 아래쪽: 쓰는 법 셋, 안 되는 것, 설치
 const R=(x,y,w,h,r,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
-const more=()=>`<section class="more"><h2>음악 탭에서 한 번 누르면 끝</h2><p class="lead">아래 창에서 직접 눌러 보세요. 소리도 같이 바뀌어요.</p>${chromeWin()}
-<h2>오늘은 여기가 카페예요</h2><p class="small">무료이고 가입이 없어요. 소리는 내 컴퓨터 안에서만 바뀌고, 녹음하거나 보내지 않아요. 컴퓨터에 설치한 음악 앱 말고 크롬에서 트는 음악에만 돼요.</p><span class="cta big">크롬 웹 스토어에 곧 나와요</span>
-<div class="foot"><a href="/kagong/privacy/">개인정보 안내</a><a href="/">다른 프로젝트</a><span>음악은 holizna, 카페 소리는 freesound.org (CC0)</span></div></section>`;
+const ok='<circle cx="178" cy="22" r="17" fill="#F3B562"/><path d="m170 22 6 6 11-12" fill="none" stroke="#2A1B10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',no='<circle cx="178" cy="22" r="17" fill="#E2452B"/><path d="m172 16 12 12m0-12-12 12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>';
+const WHERE=[['크롬에서 트는 음악',`${R(8,22,170,112,10,'#fff')}<path d="M8 32a10 10 0 0 1 10-10h150a10 10 0 0 1 10 10v12H8z" fill="#D3E3FD"/>${R(18,28,56,16,5,'#fff')+R(20,51,146,11,5.5,'#E9EEF6')+R(8,68,170,56,0,'#15171c')}<path d="M8 124h170a10 10 0 0 1-10 10H18a10 10 0 0 1-10-10z" fill="#15171c"/><circle cx="93" cy="100" r="17" fill="#fff"/><path d="M88 91v18l15-9z" fill="#15171c"/>${ok}`],['따로 설치한 음악 앱',`<g opacity=".55">${R(8,22,170,112,10,'#15171c')+R(8,22,46,112,10,'#2b2f38')+R(18,36,26,6,3,'#7b818d')+R(18,50,26,6,3,'#7b818d')+R(18,64,26,6,3,'#7b818d')}<circle cx="116" cy="78" r="17" fill="#fff"/><path d="M111 69v18l15-9z" fill="#15171c"/></g>${no}`]];
+const li=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const BILL=[['M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h1.500a2.500 2.500 0 0 1 0 5H16M8 3v2M12 3v2','카공 한 잔','0원'],['M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21a8 8 0 0 1 16 0','회원 가입','없음'],['M4 10v4h3l9 5V5L7 10zM19.500 9.500a4 4 0 0 1 0 5','광고','없음'],['M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3M5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21','녹음','안 함'],['M12 15V4m-4 4 4-4 4 4M5 14v5h14v-5','소리 밖으로 보내기','안 함']];
+const more=()=>`<section class="use"><div class="wrap"><h2>음악 탭에서 한 번 누르면 끝</h2>${chromeWin()}</div></section>
+<section class="end"><div class="wrap"><div class="say"><h2>오늘은 여기가<br>카페예요</h2><span class="cta big">${PUZ}<span>크롬 웹 스토어에 곧 나와요</span></span><div class="where">${WHERE.map(([t,p])=>`<figure><svg viewBox="0 0 200 138" aria-hidden="true">${p}</svg><figcaption>${t}</figcaption></figure>`).join('')}</div></div>
+<div class="bill"><div class="paper"><div class="shop">${cup('','#2F5D4A','#D98A2B')}<b>카공</b></div><ul>${BILL.map(([d,a,b])=>`<li>${li(d)}<span>${a}</span><i></i><b>${b}</b></li>`).join('')}</ul><div class="sum"><span>합계</span><b>0원</b></div></div></div>
+<div class="foot"><a href="/kagong/privacy/">개인정보 안내</a><a href="/">다른 프로젝트</a><span>음악은 holizna, 카페 소리는 freesound.org (CC0)</span></div></div></section>`;
 
 // 가 — 나는 그대로 있고 방이 카페로 바뀐다
 const guy=(x,y,k,body,hair,fl=1)=>`<g transform="translate(${x} ${y}) scale(${k*fl} ${k})"><g class="pop"><path d="M-30 78c0-48 12-64 32-64s32 16 32 64z" fill="${body}"/><path d="M14 36c10 12 22 18 38 16" stroke="${body}" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="4" cy="-8" r="21" fill="#F2C29B"/><path d="M-18 2c-8-30 8-38 24-37 15 1 21 12 18 18-10-4-18-2-25 2 0 9-3 15-8 21-5-1-8-2-9-4z" fill="${hair}"/></g></g>`;
@@ -93,36 +100,38 @@ const A=()=>`<section class="v" id="a"><div class="hero">${head(cup('','#fff','#
 
 // 크롬처럼 생긴 창. 음악 틀기, 카공 누르기, 다른 탭 가기를 직접 해 본다
 const LV=[['off','끔'],['low','작게'],['mid','보통'],['high','크게']],ROWS={mood:['분위기',Object.entries(MOOD).map(([k,v])=>[k,v[0]])],cv:['카페 소리',LV],mv:['음악',LV],tone:['스피커',[['cafe','카페'],['radio','라디오'],['hifi','하이파이'],['nextdoor','옆방']]]};
-const W={tab:'music',pop:false},ic=(d,f)=>`<svg viewBox="0 0 24 24" ${f?'fill="currentColor"':'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'} aria-hidden="true"><path d="${d}"/></svg>`;
+const W={tab:'music',pop:false},D={on:false,play:false,cafe:false,k:1,run:0,touched:false},X=()=>D.on?D:S,ic=(d,f)=>`<svg viewBox="0 0 24 24" ${f?'fill="currentColor"':'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'} aria-hidden="true"><path d="${d}"/></svg>`;
 const I={back:'M19 12H5m6-7-7 7 7 7',fwd:'M5 12h14m-6-7 7 7-7 7',load:'M20 12a8 8 0 1 1-2.4-5.7M20 3v5h-5',tune:'M4 8h9m5 0h2M4 16h2m5 0h9M13 8a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M6 16a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0',star:'m12 4 2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z',
-  puzzle:'M14 4.5a2 2 0 0 0-4 0V6H6.5A1.5 1.5 0 0 0 5 7.5V11h1.5a2 2 0 0 1 0 4H5v3.5A1.5 1.5 0 0 0 6.5 20H10v-1.5a2 2 0 0 1 4 0V20h3.500a1.500 1.500 0 0 0 1.500-1.500V15h.5a2 2 0 0 0 0-4H19V7.500A1.500 1.500 0 0 0 17.500 6H14z',dots:'M12 5.500h.01M12 12h.01M12 18.500h.01',x:'m6 6 12 12M18 6 6 18',plus:'M12 5v14M5 12h14',spk:'M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11',down:'m6 9 6 6 6-6'};
+  puzzle:'M14 4.5a2 2 0 0 0-4 0V6H6.5A1.5 1.5 0 0 0 5 7.5V11h1.5a2 2 0 0 1 0 4H5v3.5A1.5 1.5 0 0 0 6.5 20H10v-1.5a2 2 0 0 1 4 0V20h3.500a1.500 1.500 0 0 0 1.500-1.500V15h.5a2 2 0 0 0 0-4H19V7.500A1.500 1.500 0 0 0 17.500 6H14z',dots:'M12 5.500h.01M12 12h.01M12 18.500h.01',x:'m6 6 12 12M18 6 6 18',plus:'M12 5v14M5 12h14',spk:'M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11',down:'m6 9 6 6 6-6',pen:'M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19zM13.500 7l3.500 3.500'};
 const ART=`<svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#F6C9A8"/><circle cx="142" cy="62" r="30" fill="#F2784B"/><path d="M0 138q50-34 100-10t100-12v84H0z" fill="#3B5B8C"/><path d="M0 164q60-24 110-4t90-8v48H0z" fill="#22375C"/></svg>`;
 const SONGS=[['Lofi E-Piano Loop','0:40'],['늦은 오후','3:12'],['창가 자리','2:48'],['두 번째 잔','3:35']];
 const WRITE='카페에서 공부가 잘되는 이유를 정리했다. 너무 조용한 방보다 낮은 말소리가 깔린 곳에서 글이 더 잘 써진다고 느끼는 사람이 많다.';
 const card=()=>`<div class="kg" role="dialog" aria-label="카공 조절 창"><header><svg class="mini" viewBox="0 0 360 150" aria-hidden="true"></svg><div class="cap"><b></b><small></small></div><button class="pw" aria-label="켜고 끄기"><svg viewBox="0 0 24 24" fill="currentColor"><path/></svg></button></header>${Object.entries(ROWS).map(([k,[n,o]])=>`<div class="row"><span>${n}</span><div class="seg" role="group" aria-label="${n}">${o.map(([v,t])=>`<button data-k="${k}" data-v="${v}">${t}</button>`).join('')}</div></div>`).join('')}</div>`;
 const tabBtn=(k,fav,t)=>`<button class="tb" data-tab="${k}"><span class="fav">${fav}</span><span class="tt">${t}</span><i class="aud">${ic(I.spk)}</i><i class="cl">${ic(I.x)}</i></button>`;
-const chromeWin=()=>`<div class="try" role="group" aria-label="쓰는 법"><button data-go="1">음악을 틀어요</button><button data-go="2">카공 아이콘을 눌러요</button><button data-go="3">할 일을 하러 가요</button></div>
+const chromeWin=()=>`<div class="try" role="group" aria-label="쓰는 법"><div class="path"><button data-go="1"><span class="dot">${ic(GO,1)}</span><span>음악을 틀고</span></button><i class="lnk"></i><button data-go="2"><span class="dot">${cup('','#2F5D4A','#D9822B')}</span><span>카공을 누르면</span></button><i class="lnk"></i><button data-go="3"><span class="dot">${ic(I.pen)}</span><span>카페에서 할 일 시작</span></button></div><button class="self">${ic(I.spk)}<span>소리 켜고 직접 해 보기</span></button></div>
 <div class="cw"><div class="strip"><span class="dn">${ic(I.down)}</span>${tabBtn('music',ART,'내 플레이리스트')}${tabBtn('doc','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15H5z" fill="#4C8DF6"/><path d="M8.500 11h7M8.500 14h7M8.500 17h4.500" stroke="#fff" stroke-width="1.600"/></svg>','기말 리포트')}<span class="pl">${ic(I.plus)}</span><span class="wc">${ic('M6 12h12')}${ic('M7 7h10v10H7z')}${ic(I.x)}</span></div>
 <div class="tool"><span class="nv">${ic(I.back)}</span><span class="nv off">${ic(I.fwd)}</span><span class="nv">${ic(I.load)}</span><div class="omni"><span class="site">${ic(I.tune)}</span><span class="u"></span><span class="st">${ic(I.star)}</span></div><button class="kx" aria-label="카공">${cup('#2F5D4A','#fff','#F3B562')}<em>ON</em></button><span class="nv">${ic(I.puzzle)}</span><span class="me">나</span><span class="nv">${ic(I.dots)}</span></div>
 <div class="pg"><div class="mus"><div class="al">${ART}<div><small>플레이리스트</small><b>집중할 때 듣는 곡</b><span>4곡, 10분</span></div></div><div class="ls">${SONGS.map(([t,d],i)=>`<div${i?'':' class="cur"'}><span class="no">${i?i+1:'<i></i><i></i><i></i>'}</span><span>${t}</span><span>${i?'':'holizna'}</span><span>${d}</span></div>`).join('')}</div>
 <div class="pb">${ART}<div class="nm"><b>Lofi E-Piano Loop</b><small>holizna</small></div><button class="pp" aria-label="재생"><svg viewBox="0 0 24 24" fill="currentColor"><path/></svg></button><span class="tm">0:00</span><div class="ln"><i></i></div><span class="t2">0:40</span></div></div>
 <div class="doc"><div class="dt"><span>파일</span><span>수정</span><span>보기</span><span>삽입</span></div><div class="sh"><b>카페에서 공부가 잘되는 이유</b><p><span class="wr"></span><i class="ct"></i></p></div></div>${card()}</div>
-<span class="tip" aria-hidden="true"></span></div>`;
+<span class="tip" aria-hidden="true"></span><button class="veil" aria-label="소리 켜고 직접 해 보기" tabindex="-1"></button><svg class="hand" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="3" r="4"/><path d="M5 3v16l4.200-4 2.700 6 2.800-1.200-2.700-5.900h5.800z" fill="#111" stroke="#fff" stroke-width="1.500" stroke-linejoin="round"/></svg></div>`;
 
 function drawCard(){
-  $1('.cap b').textContent={quiet:'한산한 카페',afternoon:'오후의 카페',lunch:'점심의 카페',murmur:'웅성임만'}[S.mood];$1('.cap small').textContent=MOOD[S.mood][1];$1('.pw path').setAttribute('d',S.play&&S.cafe?HALT:GO);$1('.kg').classList.toggle('lit',S.play&&S.cafe);
+  $1('.cap b').textContent={quiet:'한산한 카페',afternoon:'오후의 카페',lunch:'점심의 카페',murmur:'웅성임만'}[S.mood];$1('.cap small').textContent=MOOD[S.mood][1];$1('.pw path').setAttribute('d',X().play&&X().cafe?HALT:GO);$1('.kg').classList.toggle('lit',X().play&&X().cafe);
   $1('.mini').innerHTML=[[46,30],[118,39],[184,30],[248,39],[312,30]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#fff" opacity=".28"/>`).join('')+MINI.map(([x,y],i)=>{const o=TAKEN[S.mood].includes(i);return `<circle cx="${x}" cy="${y}" r="6" fill="${o?'#F3B562':'none'}" stroke="${o?'none':'#fff'}" stroke-opacity=".35"/>`}).join('');
 }
 // 지금 할 차례: 1 재생, 2 카공, 3 다른 탭, 4 다 해 봄
 const stepNow=()=>!S.play?1:!S.cafe?2:W.tab==='doc'?4:3;
 function drawWin(){
-  const w=$1('.cw');if(!w)return;drawCard();const n=stepNow(),on=S.play&&S.cafe;
-  w.classList.toggle('snd',S.play);w.classList.toggle('kon',on);w.classList.toggle('kopen',W.pop);w.dataset.at=W.tab;w.dataset.n=n;
+  const w=$1('.cw');if(!w)return;drawCard();const n=D.on?D.k:stepNow(),on=X().play&&X().cafe;
+  w.classList.toggle('demo',D.on);$1('.try').classList.toggle('demo',D.on);
+  w.classList.toggle('snd',X().play);w.classList.toggle('kon',on);w.classList.toggle('kopen',W.pop);w.dataset.at=W.tab;w.dataset.n=n;
   $1('.omni .u').textContent=W.tab==='music'?'music.example.com/playlist':'docs.example.com/report';
-  $1('.pp path').setAttribute('d',S.play?'M7 5h3.500v14H7zM13.500 5H17v14h-3.500z':GO);$1('.pp').setAttribute('aria-label',S.play?'멈추기':'재생');
+  $1('.pp path').setAttribute('d',X().play?'M7 5h3.500v14H7zM13.500 5H17v14h-3.500z':GO);$1('.pp').setAttribute('aria-label',S.play?'멈추기':'재생');
   $$('.tb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===W.tab));
-  $$('.try button').forEach(b=>{const k=+b.dataset.go;b.classList.toggle('on',k===Math.min(n,3));b.classList.toggle('done',k<n&&!(k===3&&n!==4))});
-  placeTip(n);
+  $$('[data-go]').forEach(b=>{const k=+b.dataset.go;b.classList.toggle('on',k===Math.min(n,3));b.classList.toggle('done',k<n&&!(k===3&&n!==4))});
+  $$('.lnk').forEach((l,i)=>{l.classList.toggle('full',i+1<n);l.classList.toggle('run',D.on&&i+1===n)});
+  if(D.on)$1('.tip').hidden=true;else placeTip(n);
 }
 function placeTip(n){
   const w=$1('.cw'),t=$1('.tip'),el=n===1?(W.tab==='music'?$1('.pp'):$1('[data-tab=music]')):n===2?$1('.kx'):n===3?$1('[data-tab=doc]'):null;
@@ -135,13 +144,30 @@ async function kagongClick(){  // 실제 확장처럼: 음악이 나오면 열�
   W.pop=!W.pop;if(W.pop&&S.play&&!S.cafe)set({cafe:true});else draw();
 }
 let typed=0;
+// 화면에 들어오면 손이 저절로 세 단계를 지나간다. 소리는 브라우저가 막으므로 누른 뒤에만 난다
+async function demo(){
+  const id=++D.run,live=()=>D.on&&id===D.run,nap=t=>new Promise(r=>setTimeout(r,t));D.on=true;
+  const go=async(q,dx=0)=>{const a=$1(q).getBoundingClientRect(),b=$1('.cw').getBoundingClientRect(),h=$1('.hand');h.style.transform=`translate(${a.left-b.left+(dx||a.width/2)-5}px,${a.top-b.top+a.height/2-3}px)`;await nap(1000);if(live()){h.classList.remove('tap');void h.getBoundingClientRect();h.classList.add('tap');await nap(220)}};
+  while(live()){
+    Object.assign(D,{play:S.play,cafe:false,k:1});W.tab='music';W.pop=false;typed=0;drawWin();await nap(700);if(!live())return;
+    if(!D.play){await go('.pp');if(!live())return;D.play=true;drawWin()}
+    await nap(1700);if(!live())return;
+    D.k=2;drawWin();await go('.kx');if(!live())return;D.cafe=true;W.pop=true;drawWin();await nap(3000);if(!live())return;
+    D.k=3;drawWin();await go('[data-tab=doc]',64);if(!live())return;W.tab='doc';W.pop=false;drawWin();await nap(5200);
+  }
+}
+const demoEnd=()=>{D.on=false;D.run++};
 function bindWin(){
   if(!$1('.cw'))return;
   const play=()=>{listen.did=true;if(!S.play)set({cafe:false});return listen()};
+  // 직접 해 보기: 음악을 틀어 주고 카공을 누를 차례부터 넘겨준다
+  const take=async()=>{D.touched=true;demoEnd();W.tab='music';W.pop=false;typed=0;if(!S.play)await play();else set({cafe:false});draw()};
+  $1('.self').onclick=$1('.veil').onclick=take;
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)new IntersectionObserver(([e])=>{if(D.touched)return;if(e.isIntersecting&&!D.on)demo();else if(!e.isIntersecting&&D.on){demoEnd();drawWin()}},{threshold:.35}).observe($1('.cw'));
   $1('.pp').onclick=play;$1('.kx').onclick=kagongClick;$1('.pw').onclick=()=>S.play?set({cafe:!S.cafe}):listen();
   $$('.tb').forEach(b=>b.onclick=()=>{W.tab=b.dataset.tab;W.pop=false;draw()});
   $1('.pg').addEventListener('click',e=>{if(W.pop&&!e.target.closest('.kg')){W.pop=false;draw()}});
-  $$('.try button').forEach(b=>b.onclick=async()=>{const k=+b.dataset.go;
+  $$('[data-go]').forEach(b=>b.onclick=async()=>{const k=+b.dataset.go;D.touched=true;demoEnd();
     if(!S.play)await play();W.tab=k===3?'doc':'music';W.pop=k===2;set({cafe:k>1})});
   addEventListener('resize',()=>drawWin());document.fonts.ready.then(drawWin);
 }
@@ -153,7 +179,6 @@ setInterval(()=>{
 const V={a:['가',A]},root=document.getElementById('root');let now='a';
 const $$=q=>root.querySelectorAll(q),$1=q=>root.querySelector(q);
 const MINI=[[30,30],[62,30],[118,22],[118,56],[168,30],[200,30],[248,22],[248,56],[296,30],[328,30]],TEN=MINI.map((_,i)=>i),TAKEN={quiet:[1,6],afternoon:[0,1,3,5,6],lunch:TEN,murmur:TEN};
-const GO='M7.5 4.5v15l13-7.5z',HALT='M6 6h12v12H6z';
 function show(k){
   now=k;root.innerHTML=V[k][1]();scrollTo(0,0);
   $$('.hear').forEach(b=>b.onclick=listen);$$('[data-cafe]').forEach(b=>b.onclick=()=>set({cafe:b.dataset.cafe==='1'}));
@@ -174,5 +199,5 @@ subs.push((e,d)=>{
   if(e==='load')$$('.hear span').forEach(x=>x.textContent='준비 중');
   if(e==='state')draw();
 });
-let t0=0;setInterval(()=>{if(S.play)t0+=.2},200);
+let t0=0;setInterval(()=>{if(S.play||D.on&&D.play)t0+=.2},200);
 show('a');
