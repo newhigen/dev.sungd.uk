@@ -67,12 +67,13 @@ async function listen(){
     set({play:true,...(first?{cafe:false}:{})});if(first)auto=setTimeout(()=>set({cafe:true}),3200);
   }finally{opening=false}
 }
+const STORE='https://chromewebstore.google.com/detail/jppahmifijhleilmcflabpklilcphfmg';
 const PUZ='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 4.500a2 2 0 0 0-4 0V6H6.500A1.500 1.500 0 0 0 5 7.500V11h1.500a2 2 0 0 1 0 4H5v3.500A1.500 1.500 0 0 0 6.500 20H10v-1.500a2 2 0 0 1 4 0V20h3.500a1.500 1.500 0 0 0 1.500-1.500V15h.5a2 2 0 0 0 0-4H19V7.500A1.500 1.500 0 0 0 17.500 6H14z"/></svg>';
 const GO='M7.5 4.5v15l13-7.5z',HALT='M6 6h12v12H6z';
 const MOOD={quiet:['한산','두세 자리만 차고 잔 소리가 드문드문'],afternoon:['오후','적당히 찬 자리, 잔 소리 가끔'],lunch:['점심','자리가 다 차고 잔 소리가 잦음'],murmur:['웅성','잔 소리 없이 낮게 깔리는 말소리']};
 const mark=(bg,c,n)=>`${bg?`<rect width="96" height="96" rx="22" fill="${bg}"/>`:''}<path d="M24 46h40v12a18 18 0 0 1-18 18h-4a18 18 0 0 1-18-18z" fill="${c}"/><path d="M64 50h4a8 8 0 0 1 0 16h-5" fill="none" stroke="${c}" stroke-width="5"/><path d="M39 35V17l15-3.5v18" fill="none" stroke="${n}" stroke-width="4.5" stroke-linejoin="round"/><circle cx="34.5" cy="35" r="5.5" fill="${n}"/><circle cx="49.5" cy="31.5" r="5.5" fill="${n}"/>`;
 const cup=(...a)=>`<svg viewBox="0 0 96 96">${mark(...a)}</svg>`;
-const head=l=>`<div class="top"><div class="logo">${l}<span>카공</span></div><span class="cta">${PUZ}<span>곧 나와요</span></span></div>`;
+const head=l=>`<div class="top"><div class="logo">${l}<span>카공</span></div><a class="cta" href="${STORE}" target="_blank" rel="noopener">${PUZ}<span>크롬에 추가</span></a></div>`;
 const ACTS=`<div class="acts"><button class="hear"><svg viewBox="0 0 24 24" fill="currentColor"><path/></svg><span></span></button><div class="ab" role="group" aria-label="소리 견주기"><button data-cafe="0">원래 소리</button><button data-cafe="1">카페 소리</button></div></div>`;
 // 아래쪽: 쓰는 법 셋, 안 되는 것, 설치
 const R=(x,y,w,h,r,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
@@ -81,9 +82,9 @@ const WHERE=[['크롬에서 연<br>유튜브, 스포티파이',`${R(8,22,170,112
 const li=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const BILL=[['M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h1.500a2.500 2.500 0 0 1 0 5H16M8 3v2M12 3v2','카공 한 잔','0원'],['M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21a8 8 0 0 1 16 0','회원 가입','없음'],['M4 10v4h3l9 5V5L7 10zM19.500 9.500a4 4 0 0 1 0 5','광고','없음'],['M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3M5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21','녹음','안 함'],['M12 15V4m-4 4 4-4 4 4M5 14v5h14v-5','소리 밖으로 보내기','안 함']];
 const more=()=>`<section class="use" id="a-use"><div class="wrap"><h2>음악 탭에서 한 번 누르면 끝</h2>${chromeWin()}</div></section>
-<section class="end" id="a-end"><div class="awn" aria-hidden="true"></div><div class="wrap"><div class="say"><h2>오늘은 여기가<br>카페예요</h2><span class="cta big">${PUZ}<span>크롬 웹 스토어에 곧 나와요</span></span><div class="where">${WHERE.map(([t,p])=>`<figure><svg viewBox="0 0 200 138" aria-hidden="true">${p}</svg><figcaption>${t}</figcaption></figure>`).join('')}</div></div>
+<section class="end" id="a-end"><div class="awn" aria-hidden="true"></div><div class="wrap"><div class="say"><h2>오늘은 여기가<br>카페예요</h2><a class="cta big" href="${STORE}" target="_blank" rel="noopener">${PUZ}<span>크롬 웹 스토어에서 설치하기</span></a><div class="where">${WHERE.map(([t,p])=>`<figure><svg viewBox="0 0 200 138" aria-hidden="true">${p}</svg><figcaption>${t}</figcaption></figure>`).join('')}</div></div>
 <div class="bill"><div class="paper"><div class="shop">${cup('','#2F5D4A','#D98A2B')}<b>카공</b></div><ul>${BILL.map(([d,a,b])=>`<li>${li(d)}<span>${a}</span><i></i><b>${b}</b></li>`).join('')}</ul><div class="sum"><span>합계</span><b>0원</b></div></div></div>
-<div class="foot"><a href="/kagong/privacy/">개인정보 안내</a><a href="/">다른 프로젝트</a><span>음악은 holizna, 카페 소리는 freesound.org (CC0)</span><span>YouTube, Spotify와 관계없는 개인 프로젝트예요.</span></div></div></section>`;
+<div class="foot"><a href="/kagong/privacy/">개인정보 안내</a><a href="mailto:kagong@sungd.uk">문의</a><a href="/">다른 프로젝트</a><span>음악은 holizna, 카페 소리는 freesound.org (CC0)</span><span>YouTube, Spotify와 관계없는 개인 프로젝트예요.</span></div></div></section>`;
 
 // 가 — 나는 그대로 있고 방이 카페로 바뀐다
 const guy=(x,y,k,body,hair,fl=1)=>`<g transform="translate(${x} ${y}) scale(${k*fl} ${k})"><g class="pop"><path d="M-30 78c0-48 12-64 32-64s32 16 32 64z" fill="${body}"/><path d="M14 36c10 12 22 18 38 16" stroke="${body}" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="4" cy="-8" r="21" fill="#F2C29B"/><path d="M-18 2c-8-30 8-38 24-37 15 1 21 12 18 18-10-4-18-2-25 2 0 9-3 15-8 21-5-1-8-2-9-4z" fill="${hair}"/></g></g>`;

@@ -8,7 +8,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .v{--bg:#fff;--ink:#1f1b18;--cta:#1f1b18;--ctaink:#fff;background:var(--bg);color:var(--ink);min-height:100vh}
 .top{display:flex;justify-content:space-between;align-items:center;height:76px;padding:0 44px;position:relative;z-index:3}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px}.logo svg{width:34px;height:34px;display:block}
-.cta{height:46px;padding:0 20px;border-radius:12px;background:var(--cta);color:var(--ctaink);font-weight:600;display:inline-flex;align-items:center;gap:8px;font-size:17px;white-space:nowrap}.cta svg{width:1.250em;height:1.250em;display:block}
+.cta{height:46px;padding:0 20px;border-radius:12px;background:var(--cta);color:var(--ctaink);font-weight:600;display:inline-flex;align-items:center;gap:8px;font-size:17px;white-space:nowrap;text-decoration:none}.cta svg{width:1.250em;height:1.250em;display:block}
 .cta.big{height:60px;font-size:20px;padding:0 28px;border-radius:16px}
 h1{font-weight:800;line-height:1.16;letter-spacing:-.02em;font-size:clamp(38px,5.4vw,78px)}
 .sub{font-size:clamp(17px,1.5vw,21px);line-height:1.5}
