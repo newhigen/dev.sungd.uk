@@ -7,7 +7,7 @@ const TOOLS = ['blog-operation', 'book-analysis', 'book-hunt', 'claude-code-trac
 const WITH_LOG = ['career-radar', 'claude-warmup', 'claude-watch', 'coupons', 'galaxy-voice-bridge', 'ml-job-board', 'pack-up', 'peon-ping', 'pillbox', 'session-tabs', 'sleep-now', 'wallcal'];
 const NOTES = ['2026-conferences', '2027-conferences', 'claude-code-tips', 'claude-directory-structure', 'claude-skill-md', 'claude-subagents', 'code-review', 'git-checkout', 'github-project', 'ide', 'macos', 'mongodb-data-versioning', 'tablet-dev-with-ngrok'];
 
-const redirects: Record<string, string> = { '/': `${TO}/tools/`, '/notes': `${TO}/notes/`, '/book-hunt/making': `${TO}/tools/book-hunt/`,
+const redirects: Record<string, string> = { '/kagong': `${TO}/kagong/`, '/': `${TO}/tools/`, '/notes': `${TO}/notes/`, '/book-hunt/making': `${TO}/tools/book-hunt/`,
   // 이름을 바꾼 도구는 새 주소를 잇지 않고 목록으로 보낸다
   '/gimpo-seat': `${TO}/tools/`, '/gimpo-seat/making': `${TO}/tools/` };
 for (const s of [...TOOLS, ...WITH_LOG]) redirects[`/${s}`] = `${TO}/tools/${s}/`;
